@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Valentine’s Day, Princess 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comfortaa', cursive;
+      background: #ffe6f0;
+      overflow-x: hidden;
+      color: #4b004b;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      color: #ff4da6;
+      font-size: 24px;
+      user-select: none;
+      pointer-events: none;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0;}
+      10% { opacity: 1;}
+      100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0;}
+    }
+
+    .container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      max-width: 600px;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    button {
+      background: #ff4da6;
+      color: white;
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .verse {
+      font-style: italic;
+      color: #80004d;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="pageContainer">
+  <!-- Page content will appear here -->
+</div>
+
+<script>
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = 12 + Math.random() * 24 + 'px';
+    heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+    heart.innerHTML = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  setInterval(createHeart, 300);
+
+  // Pages data
+  const pages = [
+    {
+      title: "Happy Valentine’s Day, Princess 💜",
+      text: "Hey Nessa, I know we just met yesterday, but I couldn’t let Valentine’s Day pass without making you smile. I could’ve brought flowers or chocolate, but I figured something different… a little nerdy… like me… a website full of hearts, laughs, and honest words. God’s lovely daughter, you’ve already made me laugh more in one day than most people in a week. Honestly, your meme game? Legendary. 😎",
+      verse: "“A cheerful heart is good medicine…” - Proverbs 17:22"
+    },
+    {
+      title: "God’s lovely daughter 🌸",
+      text: "Nessa, you have this magic where your laugh sticks in my head like a favorite song. I can already imagine us texting the dumbest memes, laughing so hard our stomachs hurt. You’re rare, like a secret level in life that only the best find. You make even a nerd like me feel alive in the best way.",
+      verse: "“Let all that you do be done in love.” - 1 Corinthians 16:14"
+    },
+    {
+      title: "Princess 💖",
+      text: "Imagine us, meme-battling across Nevada and California like digital gladiators. I’m not even mad if you win every round because seeing you laugh? Worth every failed attempt. Seriously, your humor could save the world. Or at least my day, every day. You’re unforgettable.",
+      verse: "“You are fearfully and wonderfully made.” - Psalm 139:14"
+    },
+    {
+      title: "Nessa 🌷",
+      text: "I know this is cheesy… but even from one conversation, your heart shines. And honestly, it hits me in ways words can barely capture. You make me want to be better, laugh more, and appreciate the small things. Even your texts feel like little treasures I didn’t know I needed.",
+      verse: "“Let your light shine before others…” - Matthew 5:16"
+    },
+    {
+      title: "God’s lovely daughter 💕",
+      text: "If I could, I’d wrap this entire internet in a hug and send it to you. That’s basically what this website is. Nessa, I hope it makes you laugh, blush, and maybe even tear up a little… in the best way. You deserve to feel loved, seen, and celebrated, every single day.",
+      verse: "“Be strong and courageous. Do not be afraid… for the Lord your God is with you.” - Joshua 1:9"
+    },
+    {
+      title: "Princess 🌟",
+      text: "Also… your meme taste? Impeccable. I mean, if memes were Olympic sports, you’d have a gold medal, no contest. Honestly, this whole site could’ve just been “memes from Nessa” and I’d still cry happy tears. You’re that good. And you’re that special.",
+      verse: "“The joy of the Lord is your strength.” - Nehemiah 8:10"
+    },
+    {
+      title: "Last Page… But Not Really 💌",
+      text: "Nessa, thank you for letting me meet you, laugh with you, and get to know your amazing self. Today is Valentine’s Day, but honestly, every day should celebrate you. You’re God’s lovely daughter, hilarious, kind, and unforgettable. If this site makes you smile, blush, or even tear up a little, then mission accomplished. Happy Valentine’s Day, Nessa. 💜",
+      verse: "“I have loved you with an everlasting love.” - Jeremiah 31:3"
+    }
+  ];
+
+  // Page rendering
+  let currentPage = 0;
+
+  function showPage(index) {
+    const container = document.getElementById('pageContainer');
+    container.innerHTML = `
+      <h1>${pages[index].title}</h1>
+      <p>${pages[index].text}</p>
+      <p class="verse">${pages[index].verse}</p>
+      ${index < pages.length - 1 ? '<button onclick="nextPage()">Next ❤️</button>' : ''}
+    `;
+  }
+
+  function nextPage() {
+    currentPage++;
+    if (currentPage < pages.length) {
+      showPage(currentPage);
+    }
+  }
+
+  // Initialize first page
+  showPage(currentPage);
+</script>
+
+</body>
+</html>
